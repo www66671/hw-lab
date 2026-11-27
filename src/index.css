@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #F8FAFC;
+  --surface: #FFFFFF;
+  --panel: #F1F5F9;
+  --line: #CBD5E1;
+  --ink: #0F172A;
+  --muted: #475569;
+  --amber: #D97706;
+  --green: #059669;
+  --cyan: #0891B2;
+  --red: #DC2626;
+}
+
+.dark {
+  --canvas: #0B0F14;
+  --surface: #121821;
+  --panel: #17202B;
+  --line: #253244;
+  --ink: #E6EDF3;
+  --muted: #8B9BB0;
+  --amber: #F59E0B;
+  --green: #10B981;
+  --cyan: #06B6D4;
+  --red: #EF4444;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--canvas);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.scope-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--line) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line) 35%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.35rem 0;
+  margin: 0.5rem 0;
+}
+
+.katex {
+  font-size: 1.02em;
+}
+
+/* Large touch-friendly slider for mobile & desktop lab controls */
+.hw-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-height: 36px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.hw-slider:focus {
+  outline: none;
+}
+
+.hw-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--line);
+}
+
+.hw-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 9999px;
+  background: var(--amber);
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease;
+}
+
+.hw-slider::-webkit-slider-thumb:hover,
+.hw-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+.hw-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--line);
+}
+
+.hw-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--amber);
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Safe area padding for mobile PWA */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
